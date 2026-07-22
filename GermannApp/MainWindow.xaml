@@ -1,0 +1,48 @@
+﻿<Window x:Class="GermannApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вивчення німецької мови" Height="500" Width="450"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize">
+    <Grid Background="#F3F4F6">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Картинка картки -->
+        <Border Grid.Row="0" Margin="20" Background="White" CornerRadius="12" BorderBrush="#E5E7EB" BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+            </Border.Effect>
+            <Image x:Name="CardImage" Stretch="Uniform" Margin="5"/>
+        </Border>
+
+        <!-- Текст (Німецька + Переклад) -->
+        <StackPanel Grid.Row="1" Margin="20,0,20,10" HorizontalAlignment="Center">
+            <TextBlock x:Name="GermanText" Text="Німецька фраза" FontSize="26" FontWeight="Bold" Foreground="#1F2937" TextAlignment="Center" TextWrapping="Wrap"/>
+            <TextBlock x:Name="UkrainianText" Text="Переклад" FontSize="18" Foreground="#6B7280" TextAlignment="Center" Margin="0,5,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Кнопка Play -->
+        <Button Grid.Row="2" x:Name="BtnPlay" Content="🔊 Play (Озвучити)" Click="BtnPlay_Click" 
+                Width="200" Height="40" Background="#3B82F6" Foreground="White" FontWeight="Bold" FontSize="14" 
+                BorderThickness="0" Cursor="Hand" Margin="0,0,0,10"/>
+
+        <!-- Кнопки керування -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+            <!-- НОВА КНОПКА: Додаємо її першою в списку -->
+            <Button x:Name="BtnPrev" Content="⬅️ Назад" Click="BtnPrev_Click" 
+            Width="110" Height="35" Background="#10B981" Foreground="White" 
+            BorderThickness="0" Cursor="Hand" Margin="5,0,5,0"/>
+
+            <Button x:Name="BtnRandom" Content="🔀 Random" Click="BtnRandom_Click" 
+                    Width="110" Height="35" Background="#10B981" Foreground="White" FontWeight="Bold" 
+                    BorderThickness="0" Cursor="Hand" Margin="0,0,10,0"/>
+            <Button x:Name="BtnNext" Content="➡️ Далі" Click="BtnNext_Click" 
+                    Width="110" Height="35" Background="#4B5563" Foreground="White" FontWeight="Bold" 
+                    BorderThickness="0" Cursor="Hand"/>
+        </StackPanel>
+    </Grid>
+</Window>
